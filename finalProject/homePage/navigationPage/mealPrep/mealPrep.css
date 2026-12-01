@@ -1,27 +1,164 @@
 #instruction-tip {
+  margin: 0 0 24px;
+  color: #806d58;
+  font-size: 1rem;
   font-style: italic;
-  color: var(--text-muted);
-  margin-bottom: 20px;
+  line-height: 1.6;
 }
+
+/* Meal grid */
 .meals-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
 }
+
+/* Individual meal boxes */
 .meal-card {
-  border: 1px solid var(--border-color);
-  padding: 15px;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  position: relative;
+  box-sizing: border-box;
+  padding: 22px 24px;
+  border: 1px solid #d8c8b1;
+  border-left: 5px solid #8b987a;
+  border-radius: 5px 10px 10px 5px;
+
+  background: #fbf6eb;
+
+  box-shadow:
+    0 4px 12px rgba(85, 62, 39, 0.06),
+    0 1px 2px rgba(85, 62, 39, 0.04);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
+
+/* Alternating vintage accent colors */
+.meal-card:nth-child(3n + 2) {
+  border-left-color: #b18a75;
+}
+
+.meal-card:nth-child(3n + 3) {
+  border-left-color: #9298a2;
+}
+
+/* Slight hover effect */
+.meal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(85, 62, 39, 0.10);
+}
+
+/* Meal name */
 .meal-card h3 {
-  color: #27ae60;
-  margin-bottom: 8px;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e4d8c5;
+
+  color: #604733;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
 }
-.meal-ingredients {
-  margin-top: 10px;
-  padding-left: 20px;
+
+/* View ingredients button */
+.meal-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 15px;
+
+  border: 1px solid #9caa8c;
+  border-radius: 5px;
+
+  background: #f0f1e7;
+  color: #526147;
+
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 0.95rem;
-  color: #444;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.meal-card button:hover {
+  background: #e4e9da;
+  border-color: #68755d;
+}
+
+/* Ingredients list */
+.meal-ingredients {
+  margin: 18px 0 0;
+  padding: 14px 18px 14px 36px;
+
+  border: 1px solid #e4d8c5;
+  border-radius: 5px;
+
+  background: #f5eee1;
+
+  color: #514537;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+/* Individual ingredients */
+.meal-ingredients li {
+  padding: 3px 0;
+  border-bottom: 1px solid #eee4d5;
+}
+
+.meal-ingredients li:last-child {
+  border-bottom: none;
+}
+
+/* Add meal button in header */
+#add-meal-btn {
+  padding: 10px 18px;
+
+  border: 1px solid #829071;
+  border-radius: 6px;
+
+  background: #e9ecdf;
+  color: #526147;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 3px rgba(73, 57, 45, 0.05);
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+#add-meal-btn:hover {
+  background: #dce3d1;
+  border-color: #68755d;
+}
+
+/* Keyboard accessibility */
+.meal-card button:focus-visible,
+#add-meal-btn:focus-visible {
+  outline: 3px solid #806747;
+  outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .meals-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .meal-card {
+    padding: 20px;
+  }
 }
