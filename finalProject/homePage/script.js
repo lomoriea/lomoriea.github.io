@@ -1,19 +1,22 @@
+
 document.addEventListener("DOMContentLoaded", () => {
+
   const openBtn = document.getElementById("open-book-btn");
-  const coverCard = document.getElementById("cover-card");
+  const book = document.getElementById("book");
 
   openBtn.addEventListener("click", () => {
 
-    // Prevent clicking multiple times
+    // Prevent multiple clicks
     openBtn.disabled = true;
 
-    // Rotate the book cover open
-    coverCard.classList.add("opening");
+    // Start the book-opening and page-flipping animations
+    book.classList.add("opening");
 
-    // Navigate after the animation finishes
+    // Navigate after all page animations finish
     setTimeout(() => {
       window.location.href = "navigationPage/";
-    }, 1100);
+    }, 4300);
 
   });
+
 });
