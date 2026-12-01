@@ -68,7 +68,6 @@ body {
   border-radius: 3px 10px 10px 3px;
   transform-origin: left center;
   transform-style: preserve-3d;
-  backface-visibility: hidden;
 }
 
 /* Layer the pages */
