@@ -3,11 +3,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const coverCard = document.getElementById("cover-card");
 
   openBtn.addEventListener("click", () => {
-    // Animate the cover fading/opening before navigating to the menu page
+
+    // Prevent clicking multiple times
+    openBtn.disabled = true;
+
+    // Rotate the book cover open
     coverCard.classList.add("opening");
-    
+
+    // Navigate after the animation finishes
     setTimeout(() => {
       window.location.href = "navigationPage/";
-    }, 350);
+    }, 1100);
+
   });
 });

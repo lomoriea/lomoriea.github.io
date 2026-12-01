@@ -1,0 +1,129 @@
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #fdfbf7;
+}
+
+/* Creates the 3D perspective */
+.book-scene {
+  perspective: 1500px;
+  width: 90%;
+  max-width: 650px;
+}
+
+/* The actual book */
+.book {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  transform-style: preserve-3d;
+}
+
+/* Pages visible underneath the cover */
+.book-pages {
+  position: absolute;
+  inset: 0;
+  background: #fffaf0;
+  border: 2px solid #e2ddd5;
+  border-radius: 4px 16px 16px 4px;
+  box-shadow: 5px 8px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: #4a5568;
+}
+
+.book-pages h2 {
+  font-size: 1.8rem;
+}
+
+.book-pages p {
+  font-size: 1.1rem;
+}
+
+/* Front cover */
+.cover-card {
+  position: absolute;
+  inset: 0;
+  min-height: 520px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 2px solid #e2ddd5;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 30px;
+  text-align: center;
+  overflow: hidden;
+
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 1.1s ease-in-out;
+
+  backface-visibility: hidden;
+  z-index: 2;
+}
+
+/* Book-opening animation */
+.cover-card.opening {
+  transform: rotateY(-160deg);
+}
+
+/* Your existing title */
+.cover-title {
+  font-size: 2.6rem;
+  letter-spacing: 4px;
+  line-height: 1.4;
+  color: #4a5568;
+  font-weight: 700;
+  margin-bottom: 50px;
+  z-index: 2;
+}
+
+/* Your existing button */
+.open-book-btn {
+  background: transparent;
+  color: #d97757;
+  border: 2px solid #d97757;
+  padding: 14px 34px;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 2;
+}
+
+.open-book-btn:hover {
+  background: #d97757;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(217, 119, 87, 0.25);
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: #f3d5c8;
+  font-size: 1.8rem;
+  user-select: none;
+  z-index: 1;
+}
+
+.h1 { top: 15%; left: 14%; transform: rotate(-15deg); }
+.h2 { top: 20%; right: 16%; transform: rotate(12deg); font-size: 1.4rem; }
+.h3 { bottom: 22%; left: 18%; transform: rotate(-10deg); font-size: 1.5rem; }
+.h4 { bottom: 16%; right: 15%; transform: rotate(18deg); }
+.h5 { top: 48%; left: 10%; transform: rotate(-20deg); font-size: 1.2rem; }
+.h6 { top: 52%; right: 11%; transform: rotate(15deg); font-size: 1.3rem; }
