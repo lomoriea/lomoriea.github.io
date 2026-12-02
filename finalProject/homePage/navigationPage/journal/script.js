@@ -1,8 +1,8 @@
 
 let journalData = JSON.parse(localStorage.getItem("journalData")) || [
   {
-    date: "12/11/2026",
-    text: "Journaling was a good day, keeping yourself!"
+    date: "11/26/2026",
+    text: "Today was a good day! I had a lot of fun with my friends and family and ate some good food!"
   }
 ];
 
